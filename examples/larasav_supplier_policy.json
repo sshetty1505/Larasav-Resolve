@@ -1,0 +1,33 @@
+{
+  "policy_id": "DEMO-SUPPLIER-001",
+  "requirements": [
+    {
+      "key": "legal_name",
+      "label": "Legal business name",
+      "kind": "text",
+      "owner": "external"
+    },
+    {
+      "key": "tax_form",
+      "label": "Tax form",
+      "kind": "document",
+      "owner": "external"
+    },
+    {
+      "key": "insurance",
+      "label": "Insurance certificate",
+      "kind": "document",
+      "owner": "external"
+    },
+    {
+      "key": "compliance_review",
+      "label": "Compliance approval",
+      "kind": "approval",
+      "owner": "internal",
+      "depends_on": [
+        "tax_form",
+        "insurance"
+      ]
+    }
+  ]
+}
