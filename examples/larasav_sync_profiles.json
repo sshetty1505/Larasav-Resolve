@@ -1,0 +1,42 @@
+{
+  "practitioner": {
+    "previous": {
+      "profile_id": "DEMO-PRAC-001",
+      "provider_type": "practitioner",
+      "npi": "1234567890",
+      "legal_name": "Sample Practitioner",
+      "practice_address": "100 Example St",
+      "practice_phone": "555-0100",
+      "license_expiration": "2028-12-31"
+    },
+    "proposed": {
+      "profile_id": "DEMO-PRAC-001",
+      "provider_type": "practitioner",
+      "npi": "1234567890",
+      "legal_name": "Sample Practitioner",
+      "practice_address": "200 Example Ave",
+      "practice_phone": "555-0100",
+      "license_expiration": "2028-12-31"
+    }
+  },
+  "facility": {
+    "previous": {
+      "profile_id": "DEMO-FAC-001",
+      "provider_type": "facility",
+      "npi": "1098765432",
+      "legal_name": "Sample Clinic",
+      "facility_address": "10 Demo Rd",
+      "facility_phone": "555-0123",
+      "insurance_expiration": "2025-01-01"
+    },
+    "proposed": {
+      "profile_id": "DEMO-FAC-001",
+      "provider_type": "facility",
+      "npi": "1098765432",
+      "legal_name": "Sample Clinic",
+      "facility_address": "20 Demo Rd",
+      "facility_phone": "555-0123",
+      "insurance_expiration": "2027-01-01"
+    }
+  }
+}
