@@ -89,3 +89,27 @@ q1.metric("Hours freed / month",scenario["hypothetical_hours_freed_monthly"])
 q2.metric("Gross capacity value / month",f"${scenario['hypothetical_labor_capacity_value_monthly_usd']:,.2f}")
 q3.metric("Net after software only",f"${scenario['hypothetical_net_value_after_software_only_usd']:,.2f}")
 st.warning(scenario["warning"])
+
+st.divider()
+st.header("Larasav Sync — Provider Change Detection (Prototype)")
+st.caption("Synthetic practitioner and facility profile comparison. No CAQH connection or automatic updates.")
+from larasav_sync import compare_profiles
+sync_samples = json.loads((root / "examples/larasav_sync_profiles.json").read_text())
+provider_kind = st.radio("Provider type", ["practitioner", "facility"], horizontal=True)
+sample = sync_samples[provider_kind]
+left, right = st.columns(2)
+with left:
+    old_profile = st.text_area("Previous profile (JSON)", json.dumps(sample["previous"], indent=2), height=260, key="sync_old_" + provider_kind)
+with right:
+    new_profile = st.text_area("Proposed profile (JSON)", json.dumps(sample["proposed"], indent=2), height=260, key="sync_new_" + provider_kind)
+try:
+    sync_result = compare_profiles(json.loads(old_profile), json.loads(new_profile))
+    st.metric("Changes detected", sync_result["changes_detected"])
+    if sync_result["changes"]:
+        st.dataframe(sync_result["changes"], use_container_width=True, hide_index=True)
+        st.warning("Review and authorization required before any real-world update.")
+    else:
+        st.success("No differences in the supported fields.")
+    st.download_button("Download change report", json.dumps(sync_result, indent=2), "larasav_sync_changes.json", "application/json")
+except (ValueError, TypeError, json.JSONDecodeError) as exc:
+    st.error(f"Unable to compare profiles: {exc}")
