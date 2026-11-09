@@ -1,0 +1,16 @@
+{
+  "case_id": "SYNTHETIC-SUPPLIER-0042",
+  "facts": {
+    "legal_name": {
+      "value": "Example Supply LLC",
+      "source": "synthetic intake form"
+    },
+    "tax_form": null,
+    "insurance": {
+      "value": "Synthetic insurance PDF",
+      "source": "synthetic document",
+      "expires_on": "2025-01-01"
+    },
+    "compliance_review": false
+  }
+}
